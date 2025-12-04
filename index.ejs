@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CRUD Assignment</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 20px auto; padding: 20px; }
+        .form-box { background: #f0f0f0; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        input, textarea { width: 100%; margin-bottom: 10px; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 20px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 4px; }
+        .item-card { border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .actions a, .actions button { margin-left: 10px; text-decoration: none; color: white; padding: 5px 10px; border-radius: 4px; font-size: 0.8rem; }
+        .edit-btn { background: #ffc107; color: black !important; }
+        .delete-btn { background: #dc3545; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h1>📦 Inventory Manager (CRUD)</h1>
+
+    <!-- CREATE FORM -->
+    <div class="form-box">
+        <h3>Add New Item</h3>
+        <form action="/items" method="POST">
+            <input type="text" name="name" placeholder="Item Name" required>
+            <input type="number" name="price" placeholder="Price" required>
+            <textarea name="description" placeholder="Description" rows="3"></textarea>
+            <button type="submit">Create Item</button>
+        </form>
+    </div>
+
+    <!-- READ LIST -->
+    <h3>Current Items (<%= items.length %>)</h3>
+    
+    <% if (items.length === 0) { %>
+        <p>No items found. Add one above!</p>
+    <% } else { %>
+        <% items.forEach(item => { %>
+            <div class="item-card">
+                <div>
+                    <strong><%= item.name %></strong> ($<%= item.price %>) <br>
+                    <small style="color: grey;"><%= item.description %></small>
+                </div>
+                <div class="actions" style="display: flex;">
+                    <!-- Update Button (We'll build this route next) -->
+                    <a href="/edit/<%= item._id %>" class="edit-btn">Edit</a>
+                    
+                    <!-- Delete Button -->
+                    <form action="/items/delete/<%= item._id %>" method="POST" style="margin:0;">
+                        <button type="submit" class="delete-btn" onclick="return confirm('Are you sure?')">Delete</button>
+                    </form>
+                </div>
+            </div>
+        <% }) %>
+    <% } %>
+
+</body>
+</html>
